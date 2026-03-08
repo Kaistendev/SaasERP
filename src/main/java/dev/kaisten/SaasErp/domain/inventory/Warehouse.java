@@ -9,6 +9,14 @@ import org.hibernate.annotations.SQLRestriction;
 
 import java.util.List;
 
+/**
+ * JPA entity representing a physical or logical storage warehouse in the Inventory module.
+ *
+ * <p>A warehouse is the geographical or organisational unit where stock is kept.
+ * Each warehouse can hold stock for multiple products via {@link InventoryStock}
+ * (one-to-many). Cascade ALL and orphan removal ensure that when a warehouse
+ * is soft-deleted its associated stock entries follow suit.
+ */
 @Entity
 @Table(name = "warehouses")
 @Getter
@@ -25,9 +33,11 @@ public class Warehouse extends BaseEntity {
 
     private String location;
 
-    @Column(name = "deleted_at")
-    private java.time.LocalDateTime deletedAt;
-
+    /**
+     * Stock levels for each product stored in this warehouse.
+     * CascadeType.ALL propagates lifecycle events; orphanRemoval cleans up
+     * orphaned stock records automatically.
+     */
     @OneToMany(mappedBy = "warehouse", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<InventoryStock> stocks;
 }

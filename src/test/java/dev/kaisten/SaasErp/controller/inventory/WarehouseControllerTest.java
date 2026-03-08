@@ -14,6 +14,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import dev.kaisten.SaasErp.security.CustomUserDetailsService;
+import dev.kaisten.SaasErp.security.JwtAuthenticationEntryPoint;
+import dev.kaisten.SaasErp.security.JwtAuthenticationFilter;
+
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -23,7 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(WarehouseController.class)
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(addFilters = false)
 class WarehouseControllerTest {
 
     @Autowired
@@ -31,6 +35,15 @@ class WarehouseControllerTest {
 
     @MockitoBean
     private WarehouseService warehouseService;
+
+    @MockitoBean
+    private JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @MockitoBean
+    private CustomUserDetailsService customUserDetailsService;
+
+    @MockitoBean
+    private JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
 
     @Autowired
     private ObjectMapper objectMapper;

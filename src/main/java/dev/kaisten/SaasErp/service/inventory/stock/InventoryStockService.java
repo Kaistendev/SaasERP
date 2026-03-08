@@ -9,4 +9,5 @@ public interface InventoryStockService {
     InventoryStockDto create(InventoryStockDto inventoryStockDto);
     InventoryStockDto update(Long id, InventoryStockDto inventoryStockDto);
     void delete(Long id);
+    void deductStock(Long productId, Integer quantity);
 }

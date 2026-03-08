@@ -9,6 +9,18 @@ import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
 
+/**
+ * JPA entity representing the stock level of a specific {@link Product}
+ * within a specific {@link Warehouse}.
+ *
+ * <p>The composite unique constraint on {@code (product_id, warehouse_id)}
+ * ensures that each product-warehouse pair has exactly one stock record.
+ * Stock quantity uses {@code BigDecimal} with 3 decimal places to support
+ * fractional units (e.g. kilograms, litres).
+ *
+ * <p>Soft deletion is applied independently: a stock entry can be logically
+ * removed without affecting the parent product or warehouse.
+ */
 @Entity
 @Table(name = "inventory_stocks", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"product_id", "warehouse_id"})

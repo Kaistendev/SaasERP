@@ -36,3 +36,8 @@ out/
 ### VS Code ###
 .vscode/
 GEMINI.md
+
+### Environment Variables ###
+.env
+
+PROJECT_ANALYSIS.md

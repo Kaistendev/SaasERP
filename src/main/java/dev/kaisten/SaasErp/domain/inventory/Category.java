@@ -9,6 +9,18 @@ import org.hibernate.annotations.SQLRestriction;
 
 import java.util.List;
 
+/**
+ * JPA entity representing a product category in the Inventory module.
+ *
+ * <p>Categories group related {@link Product} instances and support
+ * hierarchical navigation in catalog UIs. The {@code products} collection
+ * is mapped lazily and should only be accessed within an open transaction.
+ *
+ * <p>Soft-delete is applied: Hibernate intercepts {@code DELETE} calls with
+ * {@code @SQLDelete} and marks the row via {@code deleted_at} instead.
+ * The {@code @SQLRestriction} automatically excludes deleted categories
+ * from every JPA query.
+ */
 @Entity
 @Table(name = "categories")
 @Getter
@@ -24,9 +36,6 @@ public class Category extends BaseEntity {
     private String name;
 
     private String description;
-
-    @Column(name = "deleted_at")
-    private java.time.LocalDateTime deletedAt;
 
     @OneToMany(mappedBy = "category")
     private List<Product> products;
